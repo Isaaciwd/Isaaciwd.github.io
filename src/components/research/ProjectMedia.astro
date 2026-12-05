@@ -1,0 +1,35 @@
+---
+// Looping, muted, inline video (GIF-like but far smaller). The poster image is shown
+// while loading, and instead of the video for visitors who prefer reduced motion.
+interface Props {
+    video?: string;
+    poster?: string;
+    image?: string;
+    alt?: string;
+    eager?: boolean;
+}
+const { video, poster, image, alt = "", eager = false } = Astro.props;
+const still = poster || image;
+---
+
+<div class="project-media">
+    {video ? (
+        <>
+            <video
+                class="project-media-video"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload={eager ? "auto" : "metadata"}
+                poster={still}
+                aria-label={alt}
+            >
+                <source src={video} type="video/mp4" />
+            </video>
+            {still && <img class="project-media-still" src={still} alt={alt} loading="lazy" />}
+        </>
+    ) : (
+        still && <img src={still} alt={alt} loading={eager ? "eager" : "lazy"} />
+    )}
+</div>

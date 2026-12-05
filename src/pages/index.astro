@@ -1,0 +1,25 @@
+---
+import { getEntry, render } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectGrid from "../components/research/ProjectGrid.astro";
+import { PAGES } from "../config";
+
+const bioEntry = await getEntry("bio", "bio");
+const { Content: BioContent } = bioEntry ? await render(bioEntry) : { Content: null };
+---
+
+<BaseLayout title={PAGES.home.title}>
+	<div class="container-narrow">
+		<div class="prose">
+			{BioContent && <BioContent />}
+		</div>
+
+		<section class="home-research" aria-labelledby="selected-research">
+			<div class="home-section-head">
+				<h2 id="selected-research" class="home-section-title">Selected research</h2>
+				<a href="/projects" class="link text-sm">All research</a>
+			</div>
+			<ProjectGrid featuredOnly />
+		</section>
+	</div>
+</BaseLayout>

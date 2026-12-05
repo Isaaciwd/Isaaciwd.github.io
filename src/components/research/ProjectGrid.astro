@@ -1,0 +1,16 @@
+---
+import { getCollection } from "astro:content";
+import ProjectCard from "./ProjectCard.astro";
+
+interface Props {
+    featuredOnly?: boolean;
+}
+const { featuredOnly = false } = Astro.props;
+const projects = (await getCollection("projects"))
+    .filter((p: any) => !featuredOnly || p.data.featured)
+    .sort((a: any, b: any) => (a.data.order ?? 99) - (b.data.order ?? 99));
+---
+
+<div class="project-grid">
+    {projects.map((p: any) => <ProjectCard id={p.id} data={p.data} />)}
+</div>
