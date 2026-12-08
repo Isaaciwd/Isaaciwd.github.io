@@ -7,5 +7,6 @@ journal: "Journal of Climate"
 venue_short: "J. Climate"
 citation: "37(21), 5561–5578"
 doi: "10.1175/JCLI-D-23-0141.1"
+image: "/media/pubs/jcli-2024-storms.jpg"
 first_author: true
 ---
