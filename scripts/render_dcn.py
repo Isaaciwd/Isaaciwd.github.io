@@ -70,8 +70,13 @@ def ease(u: float) -> float:
     return 2 * u * u if u < 0.5 else 1 - (-2 * u + 2) ** 2 / 2
 
 
+STAGE_CYCLE = False   # False: deformable + dynamic for the whole loop (website: no captions to explain stages)
+
+
 def stage_mix(tm: float):
     """(dyn, off, caption stage, caption alpha) at time tm."""
+    if not STAGE_CYCLE:
+        return 1, 1, 2, 1.0
     targets = [(0, 0), (1, 0), (1, 1)]
     for k, (a, b, s) in enumerate(SEG):
         if a <= tm < b:

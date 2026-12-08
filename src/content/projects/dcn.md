@@ -6,7 +6,7 @@ headline: "Beats the ECMWF IFS ensemble by 10–11% CRPS after ~1.2 A100-days of
 description: "Sphere-aware dynamic convolutions keep the locality of a convolution and add the flow-dependence of attention, at roughly the cost of a convolution."
 video: "/media/dcn_conv.mp4"
 poster: "/media/dcn_conv.jpg"
-media_alt: "Animation of a 3 by 3 convolution kernel sliding across a weather front: first with fixed weights, then with weights generated from the local state, then with taps that also move off the grid."
+media_alt: "Animation of a 3 by 3 dynamic deformable convolution kernel sliding across a weather front: its weights are generated from the local state and its taps move off the grid."
 # slides_url: "https://isaaciwd.github.io/Group-Meeting-Talk-2026-11/11"   # TODO: restore once the per-project decks are built
 status: "Paper in preparation"
 tags: ["probabilistic forecasting", "ERA5", "convolutions"]
