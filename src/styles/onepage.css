@@ -624,3 +624,48 @@ a.talk-title:hover {
         height: 132px;
     }
 }
+
+/* ---------- Research cards: whole card opens the slides ---------- */
+.project-card {
+    position: relative;
+}
+
+.project-card-stretch::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: 6px;
+}
+
+.project-card-raise {
+    position: relative;
+    z-index: 2;   /* secondary links stay clickable above the stretched link */
+}
+
+.project-card.has-slides:hover .project-card-title {
+    color: var(--accent);
+}
+
+.project-card-media {
+    position: relative;
+}
+
+.project-card-badge {
+    position: absolute;
+    left: 0.5rem;
+    bottom: 0.5rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, #000 70%, transparent);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    line-height: 1.5;
+    pointer-events: none;
+}
+
+.project-card-cta {
+    font-weight: 600;
+    color: var(--accent);
+}

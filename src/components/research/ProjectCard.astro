@@ -1,4 +1,6 @@
 ---
+// Research card. When the project has a deck (slides_url), the whole card opens the slides;
+// otherwise it opens the project overview page. The overview stays reachable from the links row.
 import ProjectMedia from "./ProjectMedia.astro";
 
 interface Props {
@@ -6,24 +8,29 @@ interface Props {
     data: any;
 }
 const { id, data } = Astro.props;
-const href = `/projects/${id}`;
+const overview = `/projects/${id}`;
+const slides = data.slides_url as string | undefined;
+const primary = slides ?? overview;
+const external = slides ? { target: "_blank", rel: "noopener noreferrer" } : {};
 ---
 
-<article class="project-card">
-    <a href={href} class="project-card-media-link" aria-label={data.title} tabindex="-1">
+<article class={`project-card${slides ? " has-slides" : ""}`}>
+    <div class="project-card-media">
         <ProjectMedia video={data.video} poster={data.poster} image={data.image} alt={data.media_alt} />
-    </a>
+        {slides && <span class="project-card-badge" aria-hidden="true">▶ Slides</span>}
+    </div>
     <div class="project-card-body">
-        <a href={href} class="project-card-title">{data.title}</a>
+        <!-- stretched link: its ::after covers the whole card -->
+        <a href={primary} class="project-card-title project-card-stretch" {...external}>
+            {data.title}{slides && <span class="sr-only"> (opens slides in a new tab)</span>}
+        </a>
         {data.headline && <p class="project-card-headline" set:html={data.headline} />}
         {data.description && <p class="project-card-desc">{data.description}</p>}
         <div class="project-card-links">
-            <a href={href} class="project-card-link">Overview</a>
-            {data.slides_url && (
-                <a href={data.slides_url} class="project-card-link" target="_blank" rel="noopener noreferrer">Slides</a>
-            )}
+            {slides && <span class="project-card-cta">View slides ↗</span>}
+            <a href={overview} class="project-card-link project-card-raise">Project overview</a>
             {data.paper_url && (
-                <a href={data.paper_url} class="project-card-link" target="_blank" rel="noopener noreferrer">Paper</a>
+                <a href={data.paper_url} class="project-card-link project-card-raise" target="_blank" rel="noopener noreferrer">Paper</a>
             )}
             {data.status && !data.paper_url && <span class="project-card-status">{data.status}</span>}
         </div>
