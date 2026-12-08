@@ -11,7 +11,6 @@ slides_url: "/slides/obs2obs/index.html"
 tags: ["observations", "data assimilation", "attention"]
 ---
 
-<!-- DRAFT: wording taken from the resume. -->
 
 Self-conceived and led end to end, from raw data to model design, training, and evaluation, in an emerging area with no established recipe.
 

@@ -12,7 +12,6 @@ status: "Paper in preparation"
 tags: ["neural operators", "generalization", "shallow water"]
 ---
 
-<!-- DRAFT: wording taken from the resume. -->
 
 Spherical Fourier neural operator (SFNO) layers are convolutions in disguise: their spectral weights define kernels on the sphere. A penalty on how much those weights vary across spherical-harmonic degree makes the kernels local.
 

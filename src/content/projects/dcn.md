@@ -12,7 +12,6 @@ status: "Paper in preparation"
 tags: ["probabilistic forecasting", "ERA5", "convolutions"]
 ---
 
-<!-- DRAFT: wording taken from the resume; numbers to be confirmed against the paper before publishing. -->
 
 Convolutions are efficient and spatially structured, but their weights are fixed. Transformers adapt to the state of the atmosphere, but at a higher cost and with weaker spatial priors. I brought dynamic, deformable convolutions (DCNv4) from computer vision to weather forecasting and adapted them to the sphere.
 
