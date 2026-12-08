@@ -294,6 +294,12 @@ html {
     object-fit: cover;
 }
 
+.pub-thumb:not(:has(img)) {
+    background:
+        radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
+        var(--surface);
+}
+
 .pub-thumb span {
     padding: 0 0.3rem;
     font-family: var(--font-mono);
@@ -361,54 +367,158 @@ a.pub-title:hover {
 }
 
 /* ---------- Experience / education timeline ---------- */
-.timeline {
+.tl {
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-.tl-item {
+.tl-entry {
     display: grid;
-    grid-template-columns: 10rem minmax(0, 1fr);
-    gap: 1.25rem;
-    padding: 0.9rem 0;
-    border-bottom: 1px dashed var(--border);
+    grid-template-columns: 9.5rem 1.5rem minmax(0, 1fr);
+    column-gap: 0.75rem;
 }
 
-.tl-item:last-child {
-    border-bottom: 0;
-}
-
-@media (max-width: 560px) {
-    .tl-item {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 0.2rem;
-    }
-}
-
-.tl-when {
-    padding-top: 0.15rem;
+.tl-date {
+    padding-top: 0.3rem;
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     color: var(--text-muted);
+    line-height: 1.5;
 }
 
-.tl-role {
-    margin: 0;
-    font-size: 1rem;
+/* Rail: a thin line through every entry, broken at the ends, with a ring dot level with the org name */
+.tl-rail {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.tl-rail::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: var(--border);
+}
+
+.tl-entry:first-child .tl-rail::before { top: 0.55rem; }
+.tl-entry:last-child .tl-rail::before { bottom: auto; height: 0.55rem; }
+
+.tl-dot {
+    position: relative;
+    z-index: 1;
+    width: 0.7rem;
+    height: 0.7rem;
+    margin-top: 0.3rem;
+    border: 2px solid var(--accent);
+    border-radius: 999px;
+    background: var(--background);
+}
+
+.tl-body {
+    padding-bottom: 2.25rem;
+}
+
+.tl-entry:last-child .tl-body {
+    padding-bottom: 0.5rem;
+}
+
+.tl-head {
+    display: flex;
+    gap: 0.85rem;
+    align-items: center;
+}
+
+.tl-logo {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+}
+
+.tl-logo img {
+    width: 75%;
+    height: 75%;
+    object-fit: contain;
+}
+
+.tl-logo span {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
     font-weight: 600;
+    color: var(--accent);
 }
 
-.tl-org {
-    font-weight: 400;
+.tl-logo span[data-len="3"],
+.tl-logo span[data-len="4"] {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.02em;
+}
+
+.tl-org-name {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.tl-sub {
+    margin: 0.15rem 0 0;
+    font-size: 0.86rem;
     color: var(--text-muted);
 }
 
-.tl-desc {
-    margin: 0.3rem 0 0;
-    font-size: 0.9rem;
-    line-height: 1.6;
+.tl-text {
+    margin: 0.8rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.tl-people {
+    margin: 0.55rem 0 0;
+    font-size: 0.86rem;
     color: var(--text-muted);
+}
+
+.tl-person {
+    color: var(--foreground);
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+}
+
+a.tl-person:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+/* Phones: date moves above the entry, rail stays on the left */
+@media (max-width: 600px) {
+    .tl-entry {
+        grid-template-columns: 1.25rem minmax(0, 1fr);
+        column-gap: 0.6rem;
+    }
+    .tl-date {
+        grid-column: 2;
+        grid-row: 1;
+        padding: 0 0 0.4rem;
+    }
+    .tl-rail {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+    }
+    .tl-body {
+        grid-column: 2;
+        grid-row: 2;
+    }
 }
 
 /* ---------- Talks ---------- */

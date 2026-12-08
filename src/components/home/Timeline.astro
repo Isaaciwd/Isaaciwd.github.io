@@ -1,0 +1,56 @@
+---
+// Vertical timeline (experience / education): date column, rail with ring dots,
+// logo or monogram tile, bold organisation, "role · location" subline,
+// description, and an optional advisor/host line.
+interface Person { name: string; url?: string }
+interface Entry {
+    institution: string;
+    role?: string;
+    degree?: string;
+    period: string;
+    location?: string;
+    logo?: string;
+    monogram?: string;
+    description?: string;
+    people_label?: string;
+    people?: Person[];
+}
+interface Props { items: Entry[] }
+
+const { items } = Astro.props;
+---
+
+<ol class="tl">
+    {items.map((e) => {
+        const sub = [e.role ?? e.degree, e.location].filter(Boolean).join(" · ");
+        return (
+            <li class="tl-entry">
+                <div class="tl-date">{e.period}</div>
+                <div class="tl-rail" aria-hidden="true"><span class="tl-dot" /></div>
+                <div class="tl-body">
+                    <div class="tl-head">
+                        <div class="tl-logo" aria-hidden="true">
+                            {e.logo ? <img src={e.logo} alt="" loading="lazy" /> : <span data-len={(e.monogram ?? "").length}>{e.monogram ?? e.institution.charAt(0)}</span>}
+                        </div>
+                        <div>
+                            <h3 class="tl-org-name">{e.institution}</h3>
+                            {sub && <p class="tl-sub">{sub}</p>}
+                        </div>
+                    </div>
+                    {e.description && <p class="tl-text">{e.description}</p>}
+                    {e.people?.length ? (
+                        <p class="tl-people">
+                            {e.people_label ?? "With"}:{" "}
+                            {e.people.map((p, i) => (
+                                <>
+                                    {p.url ? <a href={p.url} class="tl-person" target="_blank" rel="noreferrer">{p.name}</a> : <span class="tl-person">{p.name}</span>}
+                                    {i < e.people!.length - 1 && ", "}
+                                </>
+                            ))}
+                        </p>
+                    ) : null}
+                </div>
+            </li>
+        );
+    })}
+</ol>

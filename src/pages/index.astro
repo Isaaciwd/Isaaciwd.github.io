@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectGrid from "../components/research/ProjectGrid.astro";
 import Icon from "../components/ui/Icon.astro";
+import Timeline from "../components/home/Timeline.astro";
 import { SOCIALS, SOCIAL_ICONS } from "../config";
 
 const bioEntry = await getEntry("bio", "bio");
@@ -123,33 +124,13 @@ const num = (id: string) => String(sections.indexOf(id) + 1).padStart(2, "0");
     <!-- 03 Experience -->
     <section id="experience" class="home-section" aria-labelledby="exp-h">
         <h2 id="exp-h" class="section-head"><span class="section-num">{num("experience")}</span>Experience</h2>
-        <ol class="timeline">
-            {experience.map((e: any) => (
-                <li class="tl-item">
-                    <div class="tl-when">{e.period}</div>
-                    <div class="tl-what">
-                        <h3 class="tl-role">{e.role}<span class="tl-org"> · {e.institution}</span></h3>
-                        <p class="tl-desc">{e.description}</p>
-                    </div>
-                </li>
-            ))}
-        </ol>
+        <Timeline items={experience} />
     </section>
 
     <!-- 04 Education -->
     <section id="education" class="home-section" aria-labelledby="edu-h">
         <h2 id="edu-h" class="section-head"><span class="section-num">{num("education")}</span>Education</h2>
-        <ol class="timeline">
-            {education.map((e: any) => (
-                <li class="tl-item">
-                    <div class="tl-when">{e.period}</div>
-                    <div class="tl-what">
-                        <h3 class="tl-role">{e.degree}<span class="tl-org"> · {e.institution}</span></h3>
-                        {e.description && <p class="tl-desc">{e.description}</p>}
-                    </div>
-                </li>
-            ))}
-        </ol>
+        <Timeline items={education} />
     </section>
 
     <!-- 05 Talks -->

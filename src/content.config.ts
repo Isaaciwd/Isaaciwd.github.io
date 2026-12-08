@@ -103,6 +103,10 @@ const cv = defineCollection({
             period: z.string(),
             description: z.string(),
             location: z.string().optional(),
+            logo: z.string().optional(),          // path under public/, e.g. /media/logos/ncar.png
+            monogram: z.string().optional(),      // tile text when there is no logo
+            people_label: z.string().optional(),  // "Advisors", "Host", ...
+            people: z.array(z.object({ name: z.string(), url: z.string().optional() })).optional(),
         })).optional(),
         education: z.array(z.object({
             degree: z.string(),
@@ -110,6 +114,11 @@ const cv = defineCollection({
             period: z.string(),
             thesis: z.string().optional(),
             description: z.string().optional(),
+            location: z.string().optional(),
+            logo: z.string().optional(),          // path under public/, e.g. /media/logos/ncar.png
+            monogram: z.string().optional(),      // tile text when there is no logo
+            people_label: z.string().optional(),  // "Advisors", "Host", ...
+            people: z.array(z.object({ name: z.string(), url: z.string().optional() })).optional(),
         })).optional(),
     }),
 });
