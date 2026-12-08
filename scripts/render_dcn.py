@@ -220,3 +220,8 @@ for f in range(n):
 # still for the poster / reduced-motion fallback: deformable stage, kernel on the front
 draw_frame(SEG[2][0] + 2400).save(os.path.join(OUT, "poster.png"))
 print(n, "frames,", TOTAL / 1000, "s")
+
+# Encoding (field only, no side panel or caption):
+#   ffmpeg -framerate 24 -i frames/f%04d.png -vf "crop=686:382:23:23" -c:v libx264 -pix_fmt yuv420p \
+#          -crf 24 -preset slow -movflags +faststart -an public/media/dcn_conv.mp4
+#   thumbnail: same crop plus ",scale=480:-2" -> public/media/pubs/dcn_conv_field.mp4
