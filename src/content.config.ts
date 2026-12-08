@@ -11,6 +11,7 @@ const publications = defineCollection({
         journal: z.string().optional(),
         external_url: z.string().optional(),
         image: z.string().optional(),
+        video: z.string().optional(),            // looping muted MP4 thumbnail; image is its poster
         description: z.string().optional(),
         tags: z.array(z.string()).optional(),
         // Additions for the single-page publication list

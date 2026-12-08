@@ -90,7 +90,9 @@ const num = (id: string) => String(sections.indexOf(id) + 1).padStart(2, "0");
                 return (
                     <li class="pub">
                         <div class="pub-thumb" aria-hidden="true">
-                            {d.image ? <img src={d.image} alt="" loading="lazy" /> : <span>{d.venue_short ?? d.journal}</span>}
+                            {d.video ? (
+                                <><video src={d.video} poster={d.image} autoplay muted loop playsinline preload="metadata" /><img class="pub-still" src={d.image} alt="" loading="lazy" /></>
+                            ) : d.image ? <img src={d.image} alt="" loading="lazy" /> : <span>{d.venue_short ?? d.journal}</span>}
                         </div>
                         <div class="pub-body">
                             {href ? (

@@ -288,13 +288,29 @@ html {
     background: var(--surface);
 }
 
-.pub-thumb img {
+.pub-thumb img,
+.pub-thumb video {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.pub-thumb:not(:has(img)) {
+.pub-thumb:has(video) {
+    background: #fff;
+}
+
+.pub-thumb video {
+    object-fit: contain;
+}
+
+.pub-thumb .pub-still { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    .pub-thumb video { display: none; }
+    .pub-thumb .pub-still { display: block; object-fit: contain; }
+}
+
+.pub-thumb:not(:has(img)):not(:has(video)) {
     background:
         radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
         var(--surface);
@@ -444,9 +460,13 @@ a.pub-title:hover {
     background: var(--surface);
 }
 
+.tl-logo:has(img) {
+    background: #fff;   /* logos are designed for light backgrounds */
+}
+
 .tl-logo img {
-    width: 75%;
-    height: 75%;
+    width: 72%;
+    height: 72%;
     object-fit: contain;
 }
 
