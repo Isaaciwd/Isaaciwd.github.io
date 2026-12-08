@@ -32,7 +32,7 @@ const socials = SOCIALS.filter((s) => s.isActive);
 const ME = "Davis, I.";
 const splitAuthors = (authors = "") => authors.split(ME);
 
-const sections = ["research", "publications", "experience", "education", "talks"];
+const sections = ["research", "publications", "experience", "education", "talks", "outside"];
 const num = (id: string) => String(sections.indexOf(id) + 1).padStart(2, "0");
 ---
 
@@ -153,5 +153,16 @@ const num = (id: string) => String(sections.indexOf(id) + 1).padStart(2, "0");
                 </li>
             ))}
         </ol>
+    </section>
+
+    <!-- 06 Outside the lab -->
+    <section id="outside" class="home-section" aria-labelledby="outside-h">
+        <h2 id="outside-h" class="section-head"><span class="section-num">{num("outside")}</span>Outside the lab</h2>
+        <div class="outside">
+            <p class="outside-text">
+                When I'm not training models (or thinking about training models), I'm usually in the mountains. My long list of hobbies includes downhill (and occasionally uphill) mountain biking, electric dirt biking, snowboarding, hiking, camping, bouldering, landscape and wildlife photography, guitar, disc golf, basketball, and volleyball.
+            </p>
+            <img src="/media/outside_moose.jpg" alt="Isaac on a mountain bike trail among autumn aspens, smiling back at the camera, with a bull moose standing on the hillside behind him" width="320" height="400" class="outside-photo" loading="lazy" />
+        </div>
     </section>
 </BaseLayout>

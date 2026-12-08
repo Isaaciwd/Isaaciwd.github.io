@@ -3,7 +3,7 @@ import type { SiteConfig, ThemeConfig, SettingsConfig, UmamiAnalyticsConfig, Ana
 export const SITE: SiteConfig = {
     website: "https://isaaciwd.github.io/",
     author: "Isaac Davis",
-    desc: "Isaac Davis: PhD candidate at CU Boulder building compute-efficient AI models for weather and climate.",
+    desc: "Isaac Davis: PhD candidate at CU Boulder building machine-learning models for weather and climate.",
     title: "Isaac Davis",
     ogImage: "media/sfno_rollout.jpg",
     postPerPage: 5,

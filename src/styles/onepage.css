@@ -669,3 +669,33 @@ a.talk-title:hover {
     font-weight: 600;
     color: var(--accent);
 }
+
+/* ---------- Outside the lab ---------- */
+.outside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    gap: 2rem;
+    align-items: start;
+}
+
+.outside-text {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+.outside-photo {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+}
+
+@media (max-width: 640px) {
+    .outside {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .outside-photo {
+        max-width: 18rem;
+    }
+}
