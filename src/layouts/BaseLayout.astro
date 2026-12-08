@@ -1,8 +1,8 @@
 ---
 import { SITE, THEME_CONFIG, ANALYTICS, THEMES } from "../config";
 import { ClientRouter } from "astro:transitions";
-import LeftSidebar from "../components/layout/LeftSidebar.astro";
-import RightMain from "../components/layout/RightMain.astro";
+import TopNav from "../components/layout/TopNav.astro";
+import Footer from "../components/layout/Footer.astro";
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
@@ -10,8 +10,12 @@ import "@fontsource/inter/700.css";
 import "@fontsource/inter/800.css";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
+import "@fontsource/source-serif-4/400.css";
+import "@fontsource/source-serif-4/600.css";
+import "@fontsource/source-serif-4/400-italic.css";
 import "katex/dist/katex.min.css";
 import "../styles/global.css";
+import "../styles/onepage.css";
 
 const themeLightKey = (THEME_CONFIG.themeLight.startsWith('light_') ? THEME_CONFIG.themeLight : `light_${THEME_CONFIG.themeLight}`) as keyof typeof THEMES;
 const themeDarkKey = (THEME_CONFIG.themeDark.startsWith('dark_') ? THEME_CONFIG.themeDark : `dark_${THEME_CONFIG.themeDark}`) as keyof typeof THEMES;
@@ -42,7 +46,7 @@ const jsonLd = {
     "@type": "Person",
     name: SITE.author,
     url: SITE.website,
-    jobTitle: "PhD Student",
+    jobTitle: "PhD Candidate",
     description: SITE.desc,
 };
 ---
@@ -212,11 +216,11 @@ const jsonLd = {
     <body
         class="bg-background text-foreground transition-colors duration-300 min-h-screen"
     >
-        <div class="flex max-lg:flex-col mx-auto max-w-6xl w-full min-h-screen">
-            <LeftSidebar />
-            <RightMain>
-                <slot />
-            </RightMain>
-        </div>
+        <a href="#main" class="skip-link">Skip to content</a>
+        <TopNav />
+        <main id="main" class="page-wrap animate-in">
+            <slot />
+        </main>
+        <Footer />
     </body>
 </html>

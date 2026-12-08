@@ -1,12 +1,10 @@
 import type { NavLink } from "../types";
 
+// Single-page site: the first four links jump to sections of the home page.
 export const NAV_LINKS: NavLink[] = [
-    { href: "/", label: "About", isActive: true },
-    { href: "/projects", label: "Research", isActive: true },
-    { href: "/publications", label: "Publications", isActive: true },
-    { href: "/talks", label: "Talks", isActive: true },
-    { href: "/teaching", label: "Teaching", isActive: false },
-    { href: "/posts", label: "Blog", isActive: false },
-    { href: "/tags", label: "Tags", isActive: false },
-    { href: "/cv", label: "CV", isActive: false },
+    { href: "/#research", label: "Research", isActive: true },
+    { href: "/#publications", label: "Publications", isActive: true },
+    { href: "/#experience", label: "Experience", isActive: true },
+    { href: "/#talks", label: "Talks", isActive: true },
+    { href: "/cv", label: "CV", isActive: true },
 ];

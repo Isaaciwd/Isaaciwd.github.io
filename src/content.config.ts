@@ -13,6 +13,14 @@ const publications = defineCollection({
         image: z.string().optional(),
         description: z.string().optional(),
         tags: z.array(z.string()).optional(),
+        // Additions for the single-page publication list
+        year: z.number().optional(),             // sort key; in-prep papers have none and sort first
+        venue_short: z.string().optional(),      // label on the thumbnail tile when there is no image
+        citation: z.string().optional(),         // volume(issue), article/page numbers
+        doi: z.string().optional(),
+        status: z.string().optional(),           // e.g. "In preparation"
+        first_author: z.boolean().optional(),
+        project: z.string().optional(),          // id of the related research project, if any
     }),
 });
 
@@ -94,6 +102,7 @@ const cv = defineCollection({
             institution: z.string(),
             period: z.string(),
             description: z.string(),
+            location: z.string().optional(),
         })).optional(),
         education: z.array(z.object({
             degree: z.string(),

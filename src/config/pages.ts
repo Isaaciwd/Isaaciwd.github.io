@@ -36,10 +36,9 @@ export const PAGES: PagesConfig = {
         subtitle: "",
         isActive: false,
     },
-    // CV stays off until the resume is finalized and the Apple wording is approved.
     cv: {
         title: "Curriculum Vitae",
         subtitle: "",
-        isActive: false,
+        isActive: true,
     },
 };

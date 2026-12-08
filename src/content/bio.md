@@ -1,18 +1,14 @@
 ---
 name: "Isaac Davis"
 avatar: ""
-shortBio: "PhD student building compute-efficient machine-learning models for weather and climate."
+shortBio: "PhD candidate building compute-efficient AI models for weather and climate."
 institution: "Atmospheric & Oceanic Sciences, CU Boulder"
 ---
 
-<!-- DRAFT: Isaac to rewrite in his own voice. -->
+<!-- DRAFT: rewrite in your own voice. -->
 
-I am a fourth-year PhD student in Atmospheric and Oceanic Sciences at the University of Colorado Boulder. I build machine-learning weather and climate models, and I try to design them around how the atmosphere actually works.
+I'm a fourth-year PhD candidate in Atmospheric and Oceanic Sciences at CU Boulder, advised by Aneesh Subramanian and Will Chapman, graduating in December 2027. I build compute-efficient AI models for probabilistic weather prediction, ML data assimilation, and climate-model emulation.
 
-My recent work asks how much forecast skill a network can deliver per unit of training compute, and how well it holds up outside its training data:
+I design architectures with physically motivated inductive biases and optimize them down to custom Triton GPU kernels. My ensemble forecasts beat GenCast and NVIDIA's Atlas-CRPS with over 200× less training compute.
 
-- **Dynamic deformable convolutions** for cheap, skillful probabilistic forecasts on the sphere.
-- **Observation-to-observation forecasting**, learning to forecast directly from raw satellite, radiosonde, aircraft, and surface observations.
-- **Locality in spherical neural operators**, a simple constraint that makes SFNOs far more robust out of distribution.
-
-Before my PhD, I spent two years at NCAR evaluating clouds in the Community Earth System Model.
+Previously I was an ML intern at Apple Weather and an associate scientist at NCAR.

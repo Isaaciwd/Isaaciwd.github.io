@@ -1,67 +1,22 @@
 ---
-import { getEntry, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Timeline from "../../components/ui/Timeline.astro";
 import { PAGES } from "../../config";
 
 if (PAGES.cv.isActive === false) {
     return Astro.redirect("/404");
 }
 
-const cvEntry = await getEntry("cv", "cv");
-if (!cvEntry) {
-    throw new Error(
-        "CV content not found. Please ensure src/content/cv.md exists.",
-    );
-}
-
-const { Content } = await render(cvEntry);
-const { name, title, experience = [], education = [] } = cvEntry.data;
+const pdf = "/cv/Isaac_Davis_CV.pdf";
 ---
 
 <BaseLayout title={PAGES.cv.title}>
-    <header class="page-header">
+    <header class="cv-head">
         <h1 class="page-title">{PAGES.cv.title}</h1>
-        <p class="page-subtitle">{PAGES.cv.subtitle}</p>
+        <a href={pdf} class="btn-accent" download>Download PDF</a>
     </header>
-
-    <div class="container-narrow">
-        {
-            experience.length > 0 && (
-                <section class="section">
-                    <h2 class="section-title border-b border-border pb-2">
-                        Professional Experience
-                    </h2>
-                    <Timeline items={experience.map(exp => ({
-                        title: exp.role,
-                        subtitle: exp.institution,
-                        period: exp.period,
-                        description: exp.description
-                    }))} />
-                </section>
-            )
-        }
-
-        {
-            education.length > 0 && (
-                <section class="section">
-                    <h2 class="section-title border-b border-border pb-2">
-                        Education
-                    </h2>
-                    <Timeline items={education.map(edu => ({
-                        title: edu.degree,
-                        subtitle: edu.institution,
-                        period: edu.period,
-                        description: edu.description,
-                        thesis: edu.thesis
-                    }))} />
-                </section>
-            )
-        }
-
-        <div class="prose max-w-none">
-            <Content />
-        </div>
-    </div>
+    <object data={pdf} type="application/pdf" class="cv-embed" aria-label="Isaac Davis CV">
+        <p class="body-sm">
+            Your browser cannot show the PDF here. <a href={pdf} class="link">Open the CV as a PDF</a>.
+        </p>
+    </object>
 </BaseLayout>
-

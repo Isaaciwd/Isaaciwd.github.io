@@ -1,6 +1,5 @@
 import type { SocialLink } from "../types";
 
-// TODO(Isaac): fill in Scholar / ORCID / LinkedIn URLs and set isActive: true.
 export const SOCIALS: SocialLink[] = [
     {
         name: "Github",
@@ -16,9 +15,9 @@ export const SOCIALS: SocialLink[] = [
     },
     {
         name: "Google Scholar",
-        href: "",
+        href: "https://scholar.google.com/citations?user=h6-FbEkAAAAJ",
         linkTitle: "Isaac Davis on Google Scholar",
-        isActive: false,
+        isActive: true,
     },
     {
         name: "ORCID",
@@ -28,9 +27,9 @@ export const SOCIALS: SocialLink[] = [
     },
     {
         name: "LinkedIn",
-        href: "",
+        href: "https://www.linkedin.com/in/isaac-d-1b1259a9/",
         linkTitle: "Isaac Davis on LinkedIn",
-        isActive: false,
+        isActive: true,
     },
 ];
 

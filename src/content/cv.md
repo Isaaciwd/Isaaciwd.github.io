@@ -1,32 +1,29 @@
 ---
-name: "Claude Shannon"
-title: "Mathematician and Electrical Engineer"
+name: "Isaac Davis"
+title: "PhD Candidate, Atmospheric and Oceanic Sciences"
 experience:
-  - role: "Research Mathematician"
-    institution: "Bell Telephone Laboratories"
-    period: "1941 - 1972"
-    description: "Conducted groundbreaking research in information theory, cryptography, and digital computing."
-  - role: "Professor of Electrical Engineering"
-    institution: "MIT"
-    period: "1958 - 1978"
-    description: "Taught courses in information theory, switching theory, and mathematical foundations of computing."
+  - role: "Software Engineering / ML Intern"
+    institution: "Apple"
+    period: "May – Aug 2026"
+    description: "Proposed and drove development of a new ML model that will be integrated into the next generation of Apple Weather forecasting; it significantly outperformed the existing approach in internal evaluations."
+  - role: "PhD Researcher"
+    institution: "CU Boulder, Atmospheric and Oceanic Sciences"
+    period: "Aug 2023 – present"
+    description: "Compute-efficient probabilistic forecasting, observation-to-observation forecasting and ML data assimilation, and locality-constrained neural operators. Advised by Aneesh Subramanian and Will Chapman."
+  - role: "AI Weather Modeling Consultant"
+    institution: "Calpine"
+    period: "Mar – Aug 2025"
+    description: "Deployed GraphCast, GenCast, Aurora, Pangu-Weather, and FourCastNet on a dedicated H100 server for one of the largest independent power producers in the U.S."
+  - role: "Associate Scientist I"
+    institution: "National Center for Atmospheric Research (NCAR)"
+    period: "Jul 2021 – Jul 2023"
+    description: "Evaluated clouds in the Community Earth System Model with a Wasserstein k-means cloud-regime method (first-author J. Climate paper), and helped validate a new radiation parameterization now in CAM7."
 education:
-  - degree: "PhD in Mathematics"
-    institution: "MIT"
-    period: "1936 - 1940"
-    thesis: "An Algebra for Theoretical Genetics"
-    description: "Developed mathematical foundations for genetic inheritance."
-  - degree: "Bachelor of Science in Electrical Engineering"
-    institution: "University of Michigan"
-    period: "1932 - 1936"
+  - degree: "PhD, Atmospheric and Oceanic Sciences"
+    institution: "University of Colorado Boulder"
+    period: "2023 – Dec 2027 (expected)"
+    description: "Advisors: Aneesh Subramanian and Will Chapman."
+  - degree: "B.S. Physics (Honors), minor in Earth, Atmospheric, and Planetary Sciences"
+    institution: "Purdue University"
+    period: "2021"
 ---
-
-## Skills
-- Information Theory
-- Mathematics
-- Electrical Engineering
-- Cryptography
-- Computer Science
-
-## Biographical Summary
-Extra biographical notes or a summary can go here.
