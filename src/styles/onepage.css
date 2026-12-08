@@ -346,6 +346,13 @@ a.pub-title:hover {
     color: var(--text-muted);
 }
 
+.pub-credit {
+    margin: 0.2rem 0 0;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    opacity: 0.8;
+}
+
 .pub-me {
     font-weight: 600;
     color: var(--foreground);

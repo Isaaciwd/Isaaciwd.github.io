@@ -12,6 +12,7 @@ const publications = defineCollection({
         external_url: z.string().optional(),
         image: z.string().optional(),
         video: z.string().optional(),            // looping muted MP4 thumbnail; image is its poster
+        image_credit: z.string().optional(),     // attribution for third-party (e.g. CC BY) figures
         description: z.string().optional(),
         tags: z.array(z.string()).optional(),
         // Additions for the single-page publication list
