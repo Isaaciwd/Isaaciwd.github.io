@@ -1,4 +1,5 @@
 ---
+import fs from "node:fs";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { PAGES } from "../../config";
 
@@ -7,16 +8,33 @@ if (PAGES.cv.isActive === false) {
 }
 
 const pdf = "/cv/Isaac_Davis_CV.pdf";
+// Page images made by scripts/render_cv.sh (rerun it whenever the PDF changes).
+const pages = fs
+    .readdirSync("public/cv/pages")
+    .filter((f) => /^page-\d+\.png$/.test(f))
+    .sort((a, b) => parseInt(a.slice(5)) - parseInt(b.slice(5)))
+    .map((f) => `/cv/pages/${f}`);
 ---
 
 <BaseLayout title={PAGES.cv.title}>
     <header class="cv-head">
         <h1 class="page-title">{PAGES.cv.title}</h1>
-        <a href={pdf} class="btn-accent" download>Download PDF</a>
+        <div class="cv-actions">
+            <a href={pdf} class="btn-accent" download="Isaac_Davis_CV.pdf">Download PDF</a>
+            <a href={pdf} class="btn-outline" target="_blank" rel="noopener">Open PDF ↗</a>
+        </div>
     </header>
-    <object data={pdf} type="application/pdf" class="cv-embed" aria-label="Isaac Davis CV">
-        <p class="body-sm">
-            Your browser cannot show the PDF here. <a href={pdf} class="link">Open the CV as a PDF</a>.
-        </p>
-    </object>
+    <div class="cv-sheets">
+        {pages.map((src, i) => (
+            <img
+                src={src}
+                alt={`Isaac Davis CV, page ${i + 1} of ${pages.length}`}
+                width="1700"
+                height="2200"
+                class="cv-sheet"
+                loading={i === 0 ? "eager" : "lazy"}
+            />
+        ))}
+    </div>
+    <p class="cv-note">Links in the CV are clickable in the <a href={pdf} class="link" target="_blank" rel="noopener">PDF version</a>.</p>
 </BaseLayout>
