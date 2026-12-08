@@ -1,6 +1,6 @@
 ---
 name: "Isaac Davis"
-avatar: ""
+avatar: "media/headshot.jpg"
 shortBio: "PhD candidate building compute-efficient AI models for weather and climate."
 institution: "Atmospheric & Oceanic Sciences, CU Boulder"
 ---

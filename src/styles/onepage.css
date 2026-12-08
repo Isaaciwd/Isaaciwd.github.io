@@ -616,3 +616,11 @@ a.talk-title:hover {
         gap: 0.8rem;
     }
 }
+
+/* Phone-size portrait (declared after the base .hero-photo rule so it wins) */
+@media (max-width: 720px) {
+    .hero-photo {
+        width: 132px;
+        height: 132px;
+    }
+}
