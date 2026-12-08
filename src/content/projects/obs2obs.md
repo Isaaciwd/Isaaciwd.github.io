@@ -4,9 +4,9 @@ order: 2
 featured: true
 headline: "Forecasts directly from 18 raw observation sources; trains in ~2 GPU-days"
 description: "Encodes irregular satellite, radiosonde, aircraft, and surface observations onto a global mesh, steps the atmosphere forward, and predicts any observation at any location."
-video: "/media/obs2obs_jet.mp4"
-poster: "/media/obs2obs_jet.jpg"
-media_alt: "Animated 250 hPa jet stream: observation-driven forecast compared with ERA5."
+video: "/media/obs2obs_gridsat.mp4"
+poster: "/media/obs2obs_gridsat.jpg"
+media_alt: "Animated GridSat-B1 11 micron infrared brightness temperature over North America and the Atlantic: observed satellite imagery beside one obs2obs ensemble member, from 6 to 120 hours lead."
 # slides_url: "https://isaaciwd.github.io/Group-Meeting-Talk-2026-11/22"   # TODO: restore once the per-project decks are built
 tags: ["observations", "data assimilation", "attention"]
 ---
