@@ -728,3 +728,22 @@ a.talk-title:hover {
         max-width: 18rem;
     }
 }
+
+/* Figures inside project write-ups */
+.prose figure {
+    max-width: 34rem;
+    margin: 1.75rem auto;
+}
+.prose figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #fff;
+    border-radius: 4px;
+    margin: 0;
+}
+.prose figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
