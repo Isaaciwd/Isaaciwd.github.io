@@ -6,7 +6,7 @@ headline: "Beats the ECMWF IFS ensemble by 10–11% CRPS after ~1.2 A100-days of
 description: "Sphere-aware dynamic convolutions keep the locality of a convolution and add the flow-dependence of attention, at roughly the cost of a convolution."
 poster: "/media/dcn_pareto.png"
 media_alt: "Pareto front of CRPS skill over IFS ENS versus training compute; our model sits above and to the left of published models."
-slides_url: "https://isaaciwd.github.io/Group-Meeting-Talk-2026-11/11"
+# slides_url: "https://isaaciwd.github.io/Group-Meeting-Talk-2026-11/11"   # TODO: restore once the per-project decks are built
 status: "Paper in preparation"
 tags: ["probabilistic forecasting", "ERA5", "convolutions"]
 ---

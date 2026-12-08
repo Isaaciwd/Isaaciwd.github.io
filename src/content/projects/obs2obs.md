@@ -7,7 +7,7 @@ description: "Encodes irregular satellite, radiosonde, aircraft, and surface obs
 video: "/media/obs2obs_jet.mp4"
 poster: "/media/obs2obs_jet.jpg"
 media_alt: "Animated 250 hPa jet stream: observation-driven forecast compared with ERA5."
-slides_url: "https://isaaciwd.github.io/Group-Meeting-Talk-2026-11/22"
+# slides_url: "https://isaaciwd.github.io/Group-Meeting-Talk-2026-11/22"   # TODO: restore once the per-project decks are built
 tags: ["observations", "data assimilation", "attention"]
 ---
 

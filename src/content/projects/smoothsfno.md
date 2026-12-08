@@ -7,7 +7,7 @@ description: "A smoothness penalty on SFNO spectral weights turns jagged, global
 video: "/media/sfno_rollout.mp4"
 poster: "/media/sfno_rollout.jpg"
 media_alt: "Animated shallow-water vorticity on an unseen flow: the solver, the locality-constrained SFNO, and the unconstrained SFNO, which blows up."
-slides_url: "https://isaaciwd.github.io/Group-Meeting-Talk-2026-11/"
+# slides_url: "https://isaaciwd.github.io/Group-Meeting-Talk-2026-11/"   # TODO: restore once the per-project decks are built
 status: "Paper in preparation"
 tags: ["neural operators", "generalization", "shallow water"]
 ---
