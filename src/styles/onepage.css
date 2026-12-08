@@ -747,3 +747,58 @@ a.talk-title:hover {
     font-size: 0.85rem;
     color: var(--text-muted);
 }
+
+/* Project pages: prominent pointer to the slide deck */
+.slides-callout {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.25rem 0 1.5rem;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    color: var(--foreground);
+    text-decoration: none;
+    transition: background 0.15s;
+}
+.slides-callout:hover {
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.slides-callout-badge {
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    background: var(--accent);
+    color: var(--background);
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.slides-callout-text {
+    font-size: 0.92rem;
+    line-height: 1.45;
+}
+.slides-callout-cta {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+.slides-endnote {
+    margin-top: 2rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+.slides-endnote a {
+    color: var(--accent);
+}
+@media (max-width: 640px) {
+    .slides-callout {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+    .slides-callout-badge {
+        justify-self: start;
+    }
+}

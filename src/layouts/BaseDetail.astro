@@ -73,9 +73,18 @@ const d = entry.data;
             </div>
         )}
 
-        {collection === "projects" && (d.slides_url || d.paper_url || d.status) && (
+        {collection === "projects" && d.slides_url && (
+            <a href={d.slides_url} class="slides-callout" target="_blank" rel="noopener noreferrer">
+                <span class="slides-callout-badge" aria-hidden="true">▶ Slides</span>
+                <span class="slides-callout-text">
+                    This page is a short summary. For the full story, with more figures and results, see the slides from my latest research talk.
+                </span>
+                <span class="slides-callout-cta">Open the slides ↗</span>
+            </a>
+        )}
+
+        {collection === "projects" && (d.paper_url || d.status) && (
             <div class="project-actions">
-                {d.slides_url && <a href={d.slides_url} class="btn-accent" target="_blank" rel="noopener noreferrer">Slides</a>}
                 {d.paper_url && <a href={d.paper_url} class="btn-outline" target="_blank" rel="noopener noreferrer">Paper</a>}
                 {d.status && !d.paper_url && <span class="project-card-status">{d.status}</span>}
             </div>
@@ -84,6 +93,12 @@ const d = entry.data;
         <div class="prose">
             <Content />
         </div>
+
+        {collection === "projects" && d.slides_url && (
+            <p class="slides-endnote">
+                More detail is in the <a href={d.slides_url} target="_blank" rel="noopener noreferrer">slides ↗</a>.
+            </p>
+        )}
 
         <slot name="share" />
         <slot name="footer" />

@@ -52,4 +52,4 @@ As with Gibbs ringing in a Fourier series, weights that are jagged across *l* gi
 
 ## Toward climate models
 
-I have since retrained and fine-tuned the ACE2 climate-model emulator on ERA5 with the same constraint. Its kernels carry about 100× less energy beyond 90°, and its spurious far-field responses to localized perturbations are 2–15× weaker.
+I have since retrained and fine-tuned the ACE2 climate-model emulator on ERA5 with the same constraint. Its kernels carry about 100× less energy beyond 90°, and its spurious far-field responses to localized perturbations are 2–15× weaker. More work is needed to show that this locality gives ACE2 more accurate physics.
