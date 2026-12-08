@@ -17,7 +17,7 @@ Self-conceived and led end to end, from raw data to model design, training, and 
 - Trained on 18 observation sources (satellite radiances, GPS-RO, radiosondes, aircraft, surface, ocean), with a data pipeline built from raw BUFR and NOAA's NNJA archive.
 - Geodesic jagged cross-attention encodes irregular observations onto an icosahedral mesh, a DCNv4 U-Net steps forward, and an attention decoder predicts any observation at any location.
 - The full model trains on 16 years of global observations in ~2 GPU-days on a single GH200.
-- Adapted to observation-to-ERA5 analysis (ML data assimilation), with 500 hPa errors competitive with NVIDIA's HealDA v1 at ~200× less training compute.
+- Adapted to observation-to-ERA5 analysis (ML data assimilation).
 - A probabilistic version stays calibrated to 10 days (spread/skill 0.92–0.99).
 
 <video autoplay muted loop playsinline poster="/media/obs2obs_ivt.jpg" style="width:100%;border-radius:4px">
