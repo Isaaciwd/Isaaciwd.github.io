@@ -7,7 +7,7 @@ description: "Sphere-aware dynamic convolutions keep the locality of a convoluti
 video: "/media/dcn_conv.mp4"
 poster: "/media/dcn_conv.jpg"
 media_alt: "Animation of a 3 by 3 dynamic deformable convolution kernel sliding across a weather front: its weights are generated from the local state and its taps move off the grid."
-# slides_url: "https://isaaciwd.github.io/Group-Meeting-Talk-2026-11/11"   # TODO: restore once the per-project decks are built
+slides_url: "/slides/dcn/index.html"
 status: "Paper in preparation"
 tags: ["probabilistic forecasting", "ERA5", "convolutions"]
 ---
