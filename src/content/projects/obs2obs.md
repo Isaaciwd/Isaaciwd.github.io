@@ -30,6 +30,6 @@ Self-conceived and led end to end, from raw data to model design, training, and 
 
 Because the model already builds a global picture of the atmosphere from raw observations, it can also serve as an ML data assimilation system. I fine-tuned the full forecast model (encoder, one step of the forecaster, and decoder) to map a window of raw observations to the ERA5 analysis at the same time, using ERA5 as the training target only, never as an input. The fine-tune took about 30 A100-hours on top of the existing forecast model.
 
-I trained on 2008–2023, selected the checkpoint on 2024, and scored 2025 once as a held-out test year. On the 1.5° grid, the analysis reaches a Z500 RMSE of 38 m² s⁻² (3.9 m), an 850 hPa temperature RMSE of 0.65 K, and a mean-sea-level-pressure RMSE of 45 Pa. NVIDIA's HealDA v1, which trains a dedicated 330M-parameter model for the same task in 1,600 H100-hours, reports 46.6 m² s⁻² for Z500.
+I trained on 2008–2023, selected the checkpoint on 2024, and scored 2025 once as a held-out test year. On the 1.5° grid, the analysis reaches RMSEs of 38 m² s⁻² for Z500 (3.9 m), 0.65 K for 850 hPa temperature, and 1.56 m s⁻¹ for 500 hPa zonal wind, compared with 46.6 m² s⁻², 0.70 K, and 1.68 m s⁻¹ reported for NVIDIA's HealDA v1, a dedicated 330M-parameter model trained for the same task.
 
 The comparison is close but not exact: HealDA was tested on 2022 on a ~1° HEALPix grid, and the two systems use different observation sets and time windows.
